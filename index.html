@@ -162,7 +162,7 @@ body.open #drawer,body.sh #sheet{transform:none}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getDatabase, ref, onValue, push, set, goOffline } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const firebaseConfig={
  apiKey:"AIzaSyD8MAnO-ygd1bxqoTzU9gzqW9gQwsFHLxw",
  authDomain:"sal-fashion-house.firebaseapp.com",
@@ -175,7 +175,16 @@ const firebaseConfig={
  measurementId:"G-40E6SG93MR"};
 const app=initializeApp(firebaseConfig);
 try{getAnalytics(app)}catch(e){}
-const db=getDatabase(app);
+const DB_URLS=["https://sal-fashion-house-default-rtdb.firebaseio.com","https://sal-fashion-house-default-rtdb.asia-southeast1.firebasedatabase.app","https://sal-fashion-house-default-rtdb.europe-west1.firebasedatabase.app"];
+// tries the usual database addresses and keeps the one that connects
+async function connectDb(){
+ let saved=null;try{saved=localStorage.getItem("sal_db")}catch(e){}
+ const list=[...new Set([saved,...DB_URLS].filter(Boolean))];
+ return new Promise(res=>{
+  let win=null;const dbs=list.map(u=>{const d=getDatabase(app,u);
+   onValue(ref(d,".info/connected"),s=>{if(s.val()&&!win){win=d;try{localStorage.setItem("sal_db",u)}catch(e){}dbs.forEach(o=>{if(o!==d)try{goOffline(o)}catch(e){}});res(d)}});return d});
+  setTimeout(()=>{if(!win){win=dbs[0];res(dbs[0])}},8000)})}
+const db=await connectDb();
 
 let WA="923000000000"; // default; the real number is set in the admin panel (Settings)
 const Z=["2-3Y","4-5Y","6-7Y","8-9Y","10-11Y","12-13Y"];
