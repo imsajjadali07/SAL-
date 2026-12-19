@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAL Kidswear – Elegance begins here</title>
+<meta name="claude:search" content="Storefront website for SAL, a premium kidswear brand by Sajjad Ali Lashari. Browse boys outfits, pick a size, add to cart and send the order on WhatsApp. Navy and gold look, similar to a boutique fashion house site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13203a;--ink:#1c2740;--sky:#dde8f3;--mist:#f4f7fb;--gold:#b48a45;--white:#fff;--line:#d5dfeb;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.5em;color:var(--navy)}
+nav{display:flex;gap:26px;font-size:14px}
+nav a:hover{color:var(--gold)}
+.cartbtn{background:var(--navy);color:#fff;border:0;border-radius:2px;padding:9px 16px;font-size:14px}
+.cartbtn span{display:inline-block;min-width:20px;margin-left:6px;background:var(--gold);border-radius:10px;font-size:12px;text-align:center}
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{padding-top:72px;padding-bottom:80px}
+.mark{font-family:var(--serif);font-weight:500;font-size:clamp(88px,26vw,260px);line-height:.9;letter-spacing:.18em;margin:0 0 0 -.05em;color:var(--sky)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5vw,46px);margin:28px 0 8px;letter-spacing:.02em}
+.hero p{max-width:46ch;color:#b9c7da;margin:0 0 30px}
+.sub{font-size:13px;letter-spacing:.3em;color:var(--gold);margin:0}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--navy);padding:13px 30px;font-weight:500;border-radius:2px}
+.btn.ghost{background:transparent;color:#fff;margin-left:10px}
+section{padding:72px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,42px);margin:0 0 8px;color:var(--navy)}
+.lead{color:#5b6a82;margin:0 0 28px;max-width:56ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{background:#fff;border:1px solid var(--line);padding:8px 18px;border-radius:30px;color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/5;display:grid;place-items:center}
+.thumb svg{width:46%;fill:#fff;opacity:.92}
+.info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-family:var(--serif);font-size:21px;margin:0;font-weight:600;color:var(--navy)}
+.meta{font-size:13px;color:#6b7a91}
+.price{font-weight:500}
+.row{display:flex;gap:8px;margin-top:auto}
+select{flex:1;border:1px solid var(--line);background:#fff;padding:8px;border-radius:2px;font:inherit;font-size:14px}
+.add{background:var(--navy);color:#fff;border:0;padding:8px 14px;border-radius:2px;font-size:14px}
+.add:hover{background:var(--gold);color:var(--navy)}
+.about{background:var(--mist)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quote{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.25;color:var(--navy)}
+.facts{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.facts li{border-left:2px solid var(--gold);padding-left:14px}
+.facts b{display:block;font-weight:500;color:var(--navy)}
+.vision{background:var(--navy);color:#fff;text-align:center}
+.vision h2{color:#fff}
+.vision p{color:#b9c7da;margin:0 auto;max-width:52ch}
+footer{padding:36px 0;font-size:14px;color:#5b6a82;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#shade{position:fixed;inset:0;background:rgba(10,18,34,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body.open #shade{opacity:1;pointer-events:auto}
+body.open #drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-family:var(--serif);font-size:24px;color:var(--navy)}
+.x{background:none;border:0;font-size:26px;line-height:1}
+#items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:2px}
+.empty{padding:40px 0;color:#6b7a91;text-align:center}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.df input{border:1px solid var(--line);padding:10px;border-radius:2px;font:inherit}
+.tot{display:flex;justify-content:space-between;font-weight:500;font-size:18px}
+.wa{background:#1f8f4e;color:#fff;border:0;padding:13px;border-radius:2px;font-weight:500}
+.wa:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:13px;color:#b0392f;min-height:18px;margin:0}
+@media(max-width:760px){nav{display:none}.split{grid-template-columns:1fr;gap:28px}section{padding:52px 0}.btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="shirt" viewBox="0 0 64 64"><path d="M22 6 8 14l6 14 8-4v34h20V24l8 4 6-14-14-8c-1 5-5 8-10 8s-9-3-10-8z"/></symbol>
+<symbol id="frock" viewBox="0 0 64 64"><path d="M24 4h4c1 4 3 6 4 6s3-2 4-6h4l2 18 14 38H4L22 22z"/></symbol>
+<symbol id="romper" viewBox="0 0 64 64"><path d="M20 6h6c1 3 3 5 6 5s5-2 6-5h6l6 12-8 6-2 36H36l-4-16-4 16H18l-2-36-8-6z"/></symbol>
+</svg>
+
+<header>
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="SAL Kidswear home">SAL</a>
+<nav aria-label="Main"><a href="#shop">Collection</a><a href="#about">The brand</a><a href="#vision">Fashion House</a></nav>
+<button class="cartbtn" id="open" aria-label="Open cart">Cart<span id="count">0</span></button>
+</div>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<p class="sub">KIDSWEAR</p>
+<div class="mark" aria-hidden="true">SAL</div>
+<h1>Elegance begins here.</h1>
+<p>Premium clothing for boys, made to be worn on Eid, at weddings and every day in between.</p>
+<a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#about">Our story</a>
+</div>
+</div>
+
+<section id="shop">
+<div class="wrap">
+<h2>The collection</h2>
+<p class="lead">Choose a size, add to cart and send your order on WhatsApp. We confirm price and delivery with you directly.</p>
+<div class="tabs" role="group" aria-label="Filter"><button class="tab" data-f="all" aria-pressed="true">All</button><button class="tab" data-f="Festive" aria-pressed="false">Festive</button><button class="tab" data-f="Everyday" aria-pressed="false">Everyday</button></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="wrap split">
+<div class="quote">Children grow quickly. Their clothes should still feel special on the day they are worn.</div>
+<ul class="facts">
+<li><b>Premium fabric</b>Soft on the skin, finished with care.</li>
+<li><b>Designed with a family in mind</b>Outfits that look good in photos and move well in real life.</li>
+<li><b>By Sajjad Ali Lashari</b>Founder of SAL.</li>
+</ul>
+</div>
+</section>
+
+<section class="vision" id="vision">
+<div class="wrap">
+<h2>SAL Fashion House</h2>
+<p>Kidswear is where we begin. SAL is growing into a full fashion house, with more collections to follow.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SAL. By Sajjad Ali Lashari.</span><span>Elegance begins here.</span></div></footer>
+
+<div id="shade"></div>
+<aside id="drawer" aria-label="Cart">
+<div class="dh"><h3>Your cart</h3><button class="x" id="close" aria-label="Close cart">×</button></div>
+<div id="items"></div>
+<div class="df">
+<div class="tot"><span>Total</span><span id="total">Rs 0</span></div>
+<input id="nm" placeholder="Your name" autocomplete="name">
+<input id="ad" placeholder="Delivery address and city" autocomplete="street-address">
+<p class="msg" id="msg"></p>
+<button class="wa" id="send" disabled>Send order on WhatsApp</button>
+</div>
+</aside>
+
+<script>
+var WA="923000000000"; // replace with your WhatsApp number, country code first, no + or spaces
+var P=[
+{id:1,n:"Kurta pajama set",c:"Festive",p:3490,col:"#13203a",i:"shirt",d:"Kurta and pajama"},
+{id:2,n:"Waistcoat set",c:"Festive",p:4990,col:"#3b4f73",i:"shirt",d:"Shirt, trousers, waistcoat"},
+{id:3,n:"Eid sherwani",c:"Festive",p:6490,col:"#b48a45",i:"shirt",d:"Embroidered sherwani with pajama"},
+{id:4,n:"Wedding prince coat",c:"Festive",p:7990,col:"#8c6b30",i:"shirt",d:"Coat, shirt, trousers, bow tie"},
+{id:5,n:"Shalwar kameez",c:"Everyday",p:2890,col:"#6f86a8",i:"shirt",d:"Soft cotton, two piece"},
+{id:6,n:"Cotton kurta",c:"Everyday",p:1990,col:"#13203a",i:"shirt",d:"Plain kurta, easy fit"},
+{id:7,n:"Polo and trouser set",c:"Everyday",p:2490,col:"#9db8d6",i:"shirt",d:"Cotton polo with chino trousers"},
+{id:8,n:"Winter hoodie set",c:"Everyday",p:3190,col:"#3b4f73",i:"shirt",d:"Fleece hoodie and trousers"}];
+var Z=["2-3Y","4-5Y","6-7Y","8-9Y","10-11Y","12-13Y"],S={Festive:Z,Everyday:Z};
+var cart=[],$=function(i){return document.getElementById(i)};
+function rs(n){return "Rs "+n.toLocaleString("en-PK")}
+function draw(f){
+ $("grid").innerHTML=P.filter(function(x){return f==="all"||x.c===f}).map(function(x){
+  return '<article class="card"><div class="thumb" style="background:'+x.col+'"><svg><use href="#'+x.i+'"/></svg></div><div class="info"><h3>'+x.n+'</h3><div class="meta">'+x.d+'</div><div class="price">'+rs(x.p)+'</div><div class="row"><select id="s'+x.id+'" aria-label="Size for '+x.n+'">'+S[x.c].map(function(s){return "<option>"+s+"</option>"}).join("")+'</select><button class="add" data-id="'+x.id+'">Add</button></div></div></article>'}).join("")}
+function render(){
+ var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*l.p});
+ $("count").textContent=n;$("total").textContent=rs(t);
+ $("items").innerHTML=cart.length?cart.map(function(l,k){return '<div class="it"><div><b>'+l.n+'</b><div class="meta">Size '+l.s+' · '+rs(l.p)+'</div><div class="qty"><button data-k="'+k+'" data-d="-1" aria-label="Fewer">−</button>'+l.q+'<button data-k="'+k+'" data-d="1" aria-label="More">+</button></div></div><div>'+rs(l.p*l.q)+'</div></div>'}).join(""):'<div class="empty">Your cart is empty. Pick an outfit from the collection.</div>';
+ $("send").disabled=!cart.length}
+function openC(v){document.body.classList.toggle("open",v)}
+$("grid").addEventListener("click",function(e){var b=e.target.closest(".add");if(!b)return;
+ var x=P.filter(function(y){return y.id==b.dataset.id})[0],s=$("s"+x.id).value;
+ var h=cart.filter(function(l){return l.id===x.id&&l.s===s})[0];
+ if(h)h.q++;else cart.push({id:x.id,n:x.n,p:x.p,s:s,q:1});
+ render();openC(true)});
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(!b)return;
+ document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",t===b)});draw(b.dataset.f)});
+$("items").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;
+ var l=cart[b.dataset.k];l.q+=+b.dataset.d;if(l.q<1)cart.splice(b.dataset.k,1);render()});
+$("open").onclick=function(){openC(true)};$("close").onclick=$("shade").onclick=function(){openC(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openC(false)});
+$("send").onclick=function(){
+ var nm=$("nm").value.trim(),ad=$("ad").value.trim();
+ if(!nm||!ad){$("msg").textContent="Enter your name and delivery address to send the order.";return}
+ $("msg").textContent="";var t=0;
+ var m="New SAL order\nName: "+nm+"\nAddress: "+ad+"\n\n"+cart.map(function(l){t+=l.q*l.p;return l.q+" x "+l.n+" (size "+l.s+") - "+rs(l.p*l.q)}).join("\n")+"\n\nTotal: "+rs(t);
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")};
+draw("all");render();
+</script>
+</body>
+</html>
