@@ -255,6 +255,37 @@ body.pg #pg{display:block}body.pg{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+/* ---------- Complete the look (accessories) ---------- */
+.cl{margin-top:4px}
+.ao{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;transition:border-color .15s,background .15s}
+.ao.on{border-color:var(--navy);background:var(--mist)}
+.aoi{flex:none;width:56px;height:72px;border-radius:10px;overflow:hidden;background:var(--mist)}
+.aoi img{width:100%;height:100%;object-fit:cover;display:block}
+.aot{flex:1;min-width:0}.aot b{display:block;font-weight:500;font-size:14px;line-height:1.3;color:var(--navy)}.aot span{font-size:13px;color:var(--grey)}
+.aos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aos button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:12px}
+.aos button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.aom{font-size:12px;color:#b0392f;min-height:0;margin-top:4px}.aom:empty{display:none}
+.aob{flex:none;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:30px;padding:8px 16px;font-size:13px;font-weight:500;min-width:84px}
+.ao.on .aob{background:var(--navy);color:#fff}
+/* ---------- Accessories shelf, bag suggestions, COD ---------- */
+.shelf{padding:6px 0 10px}
+.shh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px}
+.shh h2{font:500 26px/1.1 var(--serif);color:var(--navy);margin:0}
+.shh button{background:none;border:0;border-bottom:1.5px solid var(--navy);padding:0 0 2px;font-size:13px;font-weight:500;color:var(--navy)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 44%;max-width:230px;scroll-snap-align:start}
+@media(min-width:761px){.rail{margin:0;padding:0 0 8px}.rail .card{flex:0 0 22%}}
+.cu{padding:4px 20px 14px;border-top:1px solid var(--line)}
+.cu h4{margin:14px 0 10px;font:500 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.curail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.curail::-webkit-scrollbar{display:none}
+.cui{flex:0 0 118px;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cui .im{aspect-ratio:1/1;border-radius:10px;background:var(--mist);overflow:hidden}.cui .im img{width:100%;height:100%;object-fit:cover;display:block}
+.cui b{font-weight:500;font-size:12px;line-height:1.25;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cui span{font-size:12px;color:var(--grey)}
+.cui button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;padding:5px 0;font-size:12px;font-weight:500}
+.sum{display:flex;justify-content:space-between;font-size:14px;color:var(--grey)}
+.codn{margin:6px 0 4px;font-size:13px;color:var(--grey)}
 /* ---------- Share ---------- */
 .shg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin:6px 0 16px;text-align:center}
 .shg button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--ink)}
@@ -266,6 +297,48 @@ body.pg #pg{display:block}body.pg{overflow:hidden}
 .shl{display:flex;gap:8px}.shl input{flex:1;min-width:0;font-size:13px!important;padding:12px 14px!important}
 .shl button{border:0;border-radius:14px;background:var(--navy);color:#fff;padding:0 18px;font-weight:500}
 .shn{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}.shn.on{opacity:1}
+
+/* ---- Orders: history + tracking (v2) ---- */
+.atab{font-size:14px;padding:16px 12px 14px}
+.ostats{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px;margin:0 0 22px}
+.ostats div{background:var(--mist);border-radius:18px;padding:14px 8px;text-align:center}
+.ostats b{display:block;font-size:19px;font-weight:500;color:var(--navy);margin-bottom:2px;white-space:nowrap}
+.ostats span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.ofl{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 20px;padding:2px 20px;scrollbar-width:none}.ofl::-webkit-scrollbar{display:none}
+.ofl button{flex:none;border:1.5px solid #dfe4e0;background:#fff;border-radius:30px;padding:9px 16px;font-size:14px;color:var(--ink)}
+.ofl button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.od{border:1.5px solid #dfe4e0;border-radius:24px;padding:18px 18px 16px;margin-bottom:16px;background:#fff}
+.od .oh{align-items:flex-start}.od .oh b{font-size:16px;font-weight:500}
+.thr{display:flex;gap:8px;margin:14px 0 14px;overflow:hidden}
+.th{position:relative;flex:none;width:56px;height:72px;border-radius:10px;overflow:hidden;background:var(--mist)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th em{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:11px;border-radius:10px;padding:1px 6px}
+.thm{flex:none;width:56px;height:72px;border-radius:10px;background:var(--mist);display:grid;place-items:center;font-size:14px;color:var(--grey)}
+.od .of{align-items:flex-end}.od .of .mut{display:block;font-size:12px}.tot{display:block;font-size:18px;font-weight:500;color:var(--ink)}
+.oa{display:flex;gap:8px}
+.bs{border:1.5px solid var(--navy);background:var(--navy);color:#fff;border-radius:30px;padding:9px 18px;font-size:13px;font-weight:500}
+.bs.o{background:#fff;color:var(--navy)}
+.odt{border-top:1px dashed #cfd4d1;margin-top:16px;padding-top:6px}
+.ln{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1ef}
+.ln .lt{flex:1;min-width:0}.ln .lt b{display:block;font-weight:500;font-size:14px}.ln .lt span{font-size:12px;color:var(--grey)}
+.ln .lp{font-size:14px;font-weight:500;white-space:nowrap}
+.dl3{padding:12px 0 0}.dl3 span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}.dl3 p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.osel{display:flex;gap:10px;overflow-x:auto;margin:0 -20px 18px;padding:2px 20px;scrollbar-width:none}.osel::-webkit-scrollbar{display:none}
+.osel button{flex:none;text-align:left;border:1.5px solid #dfe4e0;background:#fff;border-radius:16px;padding:10px 14px;min-width:132px}
+.osel button.on{border-color:var(--navy);background:var(--mist)}
+.osel b{display:block;font-size:14px;font-weight:500;color:var(--ink)}.osel span{font-size:12px;color:var(--grey)}
+.thero{background:linear-gradient(135deg,#0b3a19,#15572c);color:#fff;border-radius:26px;padding:24px 22px;margin-bottom:20px}
+.thero small{display:block;letter-spacing:.12em;font-size:11px;opacity:.75;text-transform:uppercase}
+.thero h3{font:500 27px/1.15 var(--sans);margin:10px 0 8px}
+.thero p{margin:0;font-size:14px;line-height:1.55;opacity:.92}
+.pbar,.plb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pbar{margin:22px 0 8px}.pbar i{height:5px;border-radius:3px;background:rgba(255,255,255,.25)}.pbar i.d{background:var(--gold)}
+.plb{font-size:11px;opacity:.85}
+.eta{margin-top:18px;background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.eta b{font-weight:500;text-align:right}
+.tl li small{display:block;font-size:12px;color:var(--gold);margin-top:3px}
+.tl li.c i{box-shadow:0 0 0 5px rgba(11,58,25,.14)}
+.tl li.c b{color:var(--ink)}
+.acard.sm{padding:20px 20px 12px;border-radius:24px}.acard.sm h3{font-size:16px;letter-spacing:.04em;padding-bottom:12px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -288,6 +361,7 @@ body.pg #pg{display:block}body.pg{overflow:hidden}
 <div class="count"><span id="n">0 items</span>
 <div class="views"><button id="v1" aria-label="One column" aria-pressed="false"><svg viewBox="0 0 22 26"><rect x="3" y="2" width="16" height="22" rx="2"/></svg></button><button id="v2" aria-label="Two columns" aria-pressed="true"><svg viewBox="0 0 22 26"><rect x="2" y="2" width="18" height="22" rx="2"/><path d="M11 2v22"/></svg></button></div></div>
 <div class="grid" id="grid"></div>
+<section class="shelf" id="shelf" hidden aria-label="Accessories"><div class="shh"><h2>Accessories</h2><button id="shall" type="button">View all</button></div><div class="rail" id="rail"></div></section>
 </div>
 
 <section class="about" id="about"><div class="wrap">
@@ -320,7 +394,10 @@ body.pg #pg{display:block}body.pg{overflow:hidden}
 <aside id="drawer" aria-label="Cart">
 <div class="dh"><h3>Your bag</h3><button class="x" id="close" aria-label="Close cart">×</button></div>
 <div id="items"></div>
+<div class="cu" id="cu" hidden></div>
 <div class="df">
+<div class="sum"><span>Subtotal</span><span id="sub">PKR 0</span></div>
+<div class="sum"><span>Cash on delivery charges</span><span id="cod">PKR 0</span></div>
 <div class="tot"><span>Total</span><span id="total">PKR 0</span></div>
 <div class="pay"><span>Payment</span><span>Cash on Delivery</span></div>
 <h4 class="cht">Delivery details</h4>
@@ -340,7 +417,7 @@ body.pg #pg{display:block}body.pg{overflow:hidden}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendPasswordResetEmail, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, signInWithRedirect, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getDatabase, ref, onValue, push, set, update, goOffline } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getDatabase, ref, onValue, push, set, update, goOffline, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 const firebaseConfig={
  apiKey:"AIzaSyD8MAnO-ygd1bxqoTzU9gzqW9gQwsFHLxw",
  authDomain:"sal-fashion-house.firebaseapp.com",
@@ -365,39 +442,43 @@ async function connectDb(){
   setTimeout(()=>{if(!win){win=dbs[0];res(dbs[0])}},8000)})}
 const db=await connectDb();
 
-let WA="923000000000"; // default; the real number is set in the admin panel (Settings)
+let COD=250,WA="923112084635"; // default; the real number is set in the admin panel (Settings)
 const Z=["2-3Y","4-5Y","6-7Y","8-9Y","10-11Y","12-13Y"];
-let P=[],cart=[],wish={},q="",loaded=false,user=null,pgv=null;
+let P=[],ALL=[],cart=[],wish={},q="",loaded=false,user=null,pgv=null;
 const $=i=>document.getElementById(i);
 const rs=n=>"PKR "+Number(n).toLocaleString("en-PK");
+const szt=s=>s==="One size"?"One size":"Size "+s;
+const codTxt=()=>COD?"Cash on delivery available. "+rs(COD)+" COD charges are added at checkout.":"Cash on delivery available.";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 onValue(ref(db,"settings/whatsapp"),s=>{if(s.val())WA=String(s.val()).replace(/\D/g,"")});
+// cash on delivery charges (PKR), editable in admin > Settings; 250 until set
+onValue(ref(db,"settings/codFee"),s=>{const v=s.val();COD=(v==null||v==="")?250:Math.max(0,+v||0);render();codNote()},()=>{});
 onValue(ref(db,"products"),snap=>{
- P=[];snap.forEach(c=>{const v=c.val();if(v&&v.active!==false)P.push({id:c.key,n:v.name,c:v.category||"Collection",f:v.fabric||"",p:+v.price||0,col:v.color||"#0b3a19",nw:!!v.isNew,img:v.img||"",imgs:(v.imgs?Object.values(v.imgs):(v.img?[v.img]:[])).filter(Boolean),d:v.desc||"",dt:v.details||"",sz:v.sizes,t:v.createdAt||0})});
+ const A=[];snap.forEach(c=>{const v=c.val();if(v&&v.active!==false)A.push({id:c.key,n:v.name,c:v.category||"Collection",f:v.fabric||"",p:+v.price||0,col:v.color||"#0b3a19",nw:!!v.isNew,img:v.img||"",imgs:(v.imgs?Object.values(v.imgs):(v.img?[v.img]:[])).filter(Boolean),d:v.desc||"",dt:v.details||"",sz:v.sizes,acc:!!v.isAcc,solo:v.solo!==false,ad:v.addons?Object.values(v.addons).filter(Boolean):[],t:v.createdAt||0})});ALL=A;P=A.filter(x=>!x.acc||x.solo);
  loaded=true;cats();draw();if(pgv==="search"&&$("qs"))fillSearch();deepLink()},
  ()=>{loaded=true;draw()});
 
 function cats(){
- const fl=$("fl"),cur=fl.value,list=[...new Set(P.map(x=>x.c))];
- fl.innerHTML='<option value="all">Filter by</option>'+list.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
- fl.value=list.includes(cur)?cur:"all"}
-const hit=(x,t)=>t.split(/\s+/).every(w=>(x.n+" "+x.c+" "+x.f+(x.nw?" new":"")).toLowerCase().includes(w));
+ const fl=$("fl"),cur=fl.value,list=[...new Set(P.filter(x=>!x.acc).map(x=>x.c))],hasA=P.some(x=>x.acc);
+ fl.innerHTML='<option value="all">Filter by</option>'+list.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("")+(hasA?'<option value="__acc">Accessories</option>':'');
+ fl.value=(list.includes(cur)||(hasA&&cur==="__acc"))?cur:"all"}
+const hit=(x,t)=>t.split(/\s+/).every(w=>(x.n+" "+x.c+" "+x.f+(x.nw?" new":"")+(x.acc?" accessory accessories":"")).toLowerCase().includes(w));
 function card(x){return '<article class="card" data-pid="'+x.id+'"><div class="ph" style="background:'+esc(x.col)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.n)+'" loading="lazy">':'<svg class="g" viewBox="0 0 64 64"><use href="#shirt"/></svg>')+
   '<button class="heart" data-h="'+x.id+'" aria-label="Wishlist" aria-pressed="'+!!wish[x.id]+'"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg></button>'+
   '<button class="addc" data-a="'+x.id+'" aria-label="Add '+esc(x.n)+'"><svg viewBox="0 0 24 24"><use href="#bag"/></svg>ADD</button></div>'+
   '<div class="ci"><div class="sb">'+esc(x.c)+(x.f?' | '+esc(x.f):'')+'</div><h3>'+esc(x.n)+'</h3><div class="pr">'+rs(x.p)+'</div>'+(x.nw?'<span class="new">New</span>':'')+'</div></article>'}
 function draw(){
  const f=$("fl").value,s=$("so").value;
- const L=P.filter(x=>(f==="all"||x.c===f)&&(!q||hit(x,q)));
+ const L=P.filter(x=>(f==="all"?(q||!x.acc):f==="__acc"?x.acc:(x.c===f&&!x.acc))&&(!q||hit(x,q)));
  L.sort((a,b)=>s==="lo"?a.p-b.p:s==="hi"?b.p-a.p:b.t-a.t);
  $("n").innerHTML=L.length+" items"+(q?" for “"+esc(q)+"” <button class=\"clr\" id=\"clr\">Clear ×</button>":"");
- $("grid").innerHTML=L.length?L.map(card).join(""):'<div class="none">'+(loaded?'No items found.':'Loading collection…')+'</div>'}
+ $("grid").innerHTML=L.length?L.map(card).join(""):'<div class="none">'+(loaded?'No items found.':'Loading collection…')+'</div>';drawShelf()}
 function render(){
- let n=0,t=0;cart.forEach(l=>{n+=l.q;t+=l.q*l.p});
- $("count").textContent=n||"";$("count").dataset.z=n;$("total").textContent=rs(t);
- $("items").innerHTML=cart.length?cart.map((l,k)=>'<div class="it"><div><b>'+esc(l.n)+'</b><div class="meta">Size '+l.s+' · '+rs(l.p)+'</div><div class="qty"><button data-k="'+k+'" data-d="-1" aria-label="Fewer">−</button>'+l.q+'<button data-k="'+k+'" data-d="1" aria-label="More">+</button></div></div><div>'+rs(l.p*l.q)+'</div></div>').join(""):'<div class="empty">Your bag is empty. Pick an outfit from the collection.</div>';
- $("send").disabled=!cart.length}
+ let n=0,t=0;cart.forEach(l=>{n+=l.q;t+=l.q*l.p});const fee=cart.length?COD:0;
+ $("count").textContent=n||"";$("count").dataset.z=n;$("sub").textContent=rs(t);$("cod").textContent=fee?rs(fee):(cart.length?"Free":rs(0));$("total").textContent=rs(t+fee);
+ $("items").innerHTML=cart.length?cart.map((l,k)=>'<div class="it"><div><b>'+esc(l.n)+'</b><div class="meta">'+esc(szt(l.s))+' · '+rs(l.p)+'</div><div class="qty"><button data-k="'+k+'" data-d="-1" aria-label="Fewer">−</button>'+l.q+'<button data-k="'+k+'" data-d="1" aria-label="More">+</button></div></div><div>'+rs(l.p*l.q)+'</div></div>').join(""):'<div class="empty">Your bag is empty. Pick an outfit from the collection.</div>';
+ $("send").disabled=!cart.length;renderUp()}
 function openC(v){document.body.classList.remove("sh");document.body.classList.toggle("open",v);if(v)prefill()}
 function sheet(h){$("sheet").innerHTML=h;document.body.classList.remove("open");document.body.classList.add("sh")}
 function shut(){document.body.classList.remove("sh","open")}
@@ -406,14 +487,16 @@ const gridClick=e=>{
  if(h){wish[h.dataset.h]=!wish[h.dataset.h];h.setAttribute("aria-pressed",!!wish[h.dataset.h]);if(user)set(ref(db,"users/"+user.uid+"/wishlist/"+h.dataset.h),wish[h.dataset.h]?true:null).catch(()=>{});return}
  const b=e.target.closest("[data-a]");if(!b){const c=e.target.closest(".card[data-pid]");if(c)openPd(c.dataset.pid);return}
  const x=P.find(y=>y.id===b.dataset.a);if(!x)return;
- const sz=x.sz?String(x.sz).split(",").map(s=>s.trim()).filter(Boolean):Z;
+ const sz=szOf(x);if(sz.length===1){addCart(x,sz[0]);return}
  sheet('<h3>Select size · '+esc(x.n)+'</h3><div class="sz">'+sz.map(s=>'<button data-s="'+esc(s)+'" data-id="'+x.id+'">'+esc(s)+'</button>').join("")+'</div>')};
 $("grid").addEventListener("click",gridClick);
+$("rail").addEventListener("click",gridClick);
+$("shall").onclick=()=>{$("fl").value="__acc";draw();document.getElementById("shop").scrollIntoView({behavior:"smooth"})};
 $("n").addEventListener("click",e=>{if(e.target.closest("#clr")){q="";draw()}});
 $("sheet").addEventListener("click",e=>{
  if(e.target.closest("a"))return shut();
  const b=e.target.closest("[data-s]");if(!b)return;
- const x=P.find(y=>y.id===b.dataset.id),s=b.dataset.s;if(!x)return;
+ const x=ALL.find(y=>y.id===b.dataset.id),s=b.dataset.s;if(!x)return;
  const h=cart.find(l=>l.id===x.id&&l.s===s);
  if(h)h.q++;else cart.push({id:x.id,n:x.n,p:x.p,s,q:1});
  render();openC(true)});
@@ -498,7 +581,7 @@ async function doSocial(k){
 
 /* ---------- Account dashboard (Khaadi style) ---------- */
 const LOGO=document.querySelector(".logo img").src;
-let acctTab="dash",myOrders={},uprof={},trk=null,addrForm=null,unsubs=[];
+let ordErr=false,acctTab="dash",myOrders={},uprof={},trk=null,addrForm=null,unsubs=[];
 const AT=[["dash","Dashboard"],["orders","Order History"],["track","Order Tracking"],["details","Account Details"],["wish","Wishlist"],["addr","Address Book"],["settings","Settings"],["out","Sign Out"]];
 const addrs=()=>Object.entries(uprof.addresses||{}).map(([id,a])=>Object.assign({id},a));
 const ords=()=>Object.entries(myOrders).map(([id,o])=>Object.assign({id},o)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
@@ -508,25 +591,58 @@ const lname=()=>uprof.lastName!=null?uprof.lastName:dn().split(" ").slice(1).joi
 const fullname=()=>(fname()+" "+lname()).trim();
 const when=t=>t?new Date(t).toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}):"";
 const stOf=o=>o.status||"New";
-const ocode=o=>o.id.slice(-5).toUpperCase();
 const addrHtml=a=>'<div class="ad"><b>'+esc(a.label||"Address")+(a.def?'<em>Default</em>':'')+'</b><p>'+esc(a.name)+(a.phone?' · '+esc(a.phone):'')+'</p><p>'+esc(a.address)+(a.city?', '+esc(a.city):'')+'</p></div>';
-const items=o=>'<ul>'+(o.items||[]).map(i=>'<li>'+esc(i.qty)+' x '+esc(i.name)+' (size '+esc(i.size)+')</li>').join("")+'</ul>';
-const orderRow=o=>'<div class="ord"><div class="oh"><b>#'+esc(ocode(o))+'</b><span class="st s-'+esc(stOf(o))+'">'+esc(stOf(o))+'</span></div><div class="mut">'+when(o.createdAt)+'</div>'+items(o)+'<div class="of"><b>'+rs(o.total)+'</b><button class="lk2" data-trk="'+o.id+'">Track order</button></div></div>';
+const ocode=o=>o.code||o.id.slice(-5).toUpperCase();
+const ETA=[3,5],DAY=864e5,ACTIVE=["New","Confirmed","Dispatched"]; // ETA = delivery estimate in days
+const dshort=t=>new Date(t).toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short"});
+const whenT=t=>new Date(t).toLocaleString("en-PK",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const ST_LBL={New:"Order placed",Confirmed:"Confirmed",Dispatched:"On the way",Delivered:"Delivered",Cancelled:"Cancelled"};
+const stL=s=>ST_LBL[s]||s;
+const pill=s=>'<span class="st s-'+esc(s)+'">'+esc(stL(s))+'</span>';
+const pOf=i=>P.find(y=>y.id===i.id)||{};
+const timg=u=>u&&u.indexOf("/upload/")>-1?u.replace("/upload/","/upload/c_fill,w_160,h_200,q_auto,f_auto/"):u;
+const thumb=i=>{const p=pOf(i),m=timg((p.imgs&&p.imgs[0])||p.img||"");return '<div class="th" style="background-color:'+esc(p.col||"#0b3a19")+'">'+(m?'<img src="'+esc(m)+'" alt="" loading="lazy">':"")+(+i.qty>1?'<em>×'+esc(i.qty)+'</em>':"")+'</div>'};
+const sub=o=>o.subtotal!=null?+o.subtotal:(o.items||[]).reduce((s,i)=>s+(+i.qty||0)*(+i.price||0),0);
+const fee=o=>o.codFee!=null?+o.codFee:Math.max(0,(+o.total||0)-sub(o));
+const nItems=o=>(o.items||[]).reduce((s,i)=>s+(+i.qty||0),0);
+const atOf=(o,k)=>k==="New"?o.createdAt:(o.statusAt&&o.statusAt[k]);
+const openO={};let ofil="all";
+const lines=o=>(o.items||[]).map(i=>'<div class="ln">'+thumb(i)+'<div class="lt"><b>'+esc(i.name)+'</b><span>'+esc(szt(i.size))+' · Qty '+esc(i.qty)+'</span></div><div class="lp">'+rs((+i.qty||0)*(+i.price||0))+'</div></div>').join("");
+const sumRows=o=>'<div style="padding-top:8px"><div class="dl2"><span>Subtotal</span><span>'+rs(sub(o))+'</span></div>'+(fee(o)?'<div class="dl2"><span>Cash on delivery charges</span><span>'+rs(fee(o))+'</span></div>':'')+'<div class="dl2 t"><span>Total</span><span>'+rs(o.total)+'</span></div></div>';
+const ship=o=>'<div class="dl3"><span>Deliver to</span><p>'+esc(o.name||"")+(o.phone?' · '+esc(o.phone):'')+'<br>'+esc(o.address||"")+(o.city&&String(o.address||"").indexOf(o.city)<0?', '+esc(o.city):'')+'</p></div><div class="dl3"><span>Payment</span><p>'+esc(o.payment||"Cash on Delivery")+'</p></div>'+(o.note?'<div class="dl3"><span>Your note</span><p>'+esc(o.note)+'</p></div>':'');
+const orderRow=o=>{const s=stOf(o),L=o.items||[],open=!!openO[o.id],n=nItems(o);
+ return '<div class="od"><div class="oh"><div><b>Order #'+esc(ocode(o))+'</b><div class="mut">'+when(o.createdAt)+' · '+n+(n===1?' item':' items')+'</div></div>'+pill(s)+'</div>'+
+ '<div class="thr">'+L.slice(0,4).map(thumb).join("")+(L.length>4?'<div class="thm">+'+(L.length-4)+'</div>':'')+'</div>'+
+ '<div class="of"><div><span class="mut">Total</span><b class="tot">'+rs(o.total)+'</b></div><div class="oa"><button class="bs o" data-odet="'+o.id+'">'+(open?'Hide':'Details')+'</button><button class="bs" data-trk="'+o.id+'">Track</button></div></div>'+
+ (open?'<div class="odt">'+lines(o)+sumRows(o)+ship(o)+'</div>':'')+'</div>'};
 const sec=t=>'<h2 class="sec">'+t+'</h2>';
-const empty=(m)=>'<p class="mut" style="margin:0 0 20px">'+m+'</p><button class="pill" data-shop>Start Shopping</button>';
+const eNote=()=>ordErr?'<p class="mut" style="color:#b0392f;margin:0 0 16px">Could not load your orders (database permission). Please contact support.</p>':"";
+const empty=(m)=>eNote()+'<p class="mut" style="margin:0 0 20px">'+m+'</p><button class="pill" data-shop>Start Shopping</button>';
 
 const pDash=()=>{const d=addrs().find(a=>a.def)||addrs()[0],o=ords().slice(0,3);
  return '<h2 class="wel">Welcome '+esc(fname())+'</h2><div class="ban"><img src="'+LOGO+'" alt="SAL"></div>'+
  '<section class="acard"><h3>Address Book</h3>'+(d?addrHtml(d):'<p class="mut">No saved address yet.</p>')+'<button class="alink" data-at="addr">'+(d?'Manage Address':'Add Address')+'</button></section>'+
  '<section class="acard"><h3>Account Details</h3><div class="kv"><div><span>Name</span><b>'+esc(fullname())+'</b></div><div><span>Email address</span><b>'+esc(user.email||"")+'</b></div><div><span>Subscribed to newsletter</span><b>'+(uprof.newsletter?"Yes":"No")+'</b></div></div><button class="alink" data-at="details">Edit Details</button></section>'+
  '<section class="acard"><h3>Recent Orders</h3>'+(o.length?o.map(orderRow).join(""):'<p class="mut">You have not placed any orders yet.</p>')+'<button class="alink" '+(o.length?'data-at="orders">View All Orders':'data-shop>Start Shopping')+'</button></section>'};
-const pOrders=()=>{const L=ords();return sec("Order History")+(L.length?L.map(orderRow).join(""):empty("You have not placed any orders yet."))};
-const STEPS=[["New","Order placed","We have received your order."],["Confirmed","Confirmed","Your order has been confirmed."],["Dispatched","Dispatched","Your order is on its way."],["Delivered","Delivered","Your order has been delivered."]];
+const pOrders=()=>{const A=ords();if(!A.length)return sec("Order History")+empty("You have not placed any orders yet.");
+ const F={all:A,active:A.filter(o=>ACTIVE.includes(stOf(o))),Delivered:A.filter(o=>stOf(o)==="Delivered"),Cancelled:A.filter(o=>stOf(o)==="Cancelled")};
+ const spent=A.filter(o=>stOf(o)!=="Cancelled").reduce((t,o)=>t+(+o.total||0),0),L=F[ofil]||A;
+ const tabs=[["all","All"],["active","Active"],["Delivered","Delivered"],["Cancelled","Cancelled"]];
+ return sec("Order History")+'<div class="ostats"><div><b>'+A.length+'</b><span>Orders</span></div><div><b>'+F.Delivered.length+'</b><span>Delivered</span></div><div><b>'+rs(spent)+'</b><span>Total spent</span></div></div>'+
+ '<div class="ofl">'+tabs.map(t=>'<button data-ofil="'+t[0]+'" class="'+(ofil===t[0]?'on':'')+'">'+t[1]+' ('+F[t[0]].length+')</button>').join("")+'</div>'+
+ (L.length?L.map(orderRow).join(""):'<p class="mut">No orders in this category.</p>')};
+const STEPS=[["New","Order placed","We have received your order."],["Confirmed","Confirmed","Our team has confirmed your order."],["Dispatched","On the way","Your parcel is with our delivery partner."],["Delivered","Delivered","Your order has been delivered. Thank you!"]];
+const HERO={New:["Order received","Our team will call you on {p} to confirm your order."],Confirmed:["Order confirmed","We are packing your parcel and will dispatch it shortly."],Dispatched:["On the way to you","Your parcel is out for delivery. Please keep your phone on and cash ready."],Delivered:["Delivered","Your order has been delivered. Thank you for shopping with SAL!"],Cancelled:["Order cancelled","This order has been cancelled. If this is a mistake, please contact our support."]};
 const pTrack=()=>{const L=ords();if(!L.length)return sec("Order Tracking")+empty("You have no orders to track yet.");
- const o=L.find(x=>x.id===trk)||L[0],s=stOf(o),ix=STEPS.findIndex(x=>x[0]===s);
- return sec("Order Tracking")+(L.length>1?'<div class="chips" style="margin-bottom:20px">'+L.map(x=>'<button class="chip'+(x.id===o.id?' cur':'')+'" data-trk="'+x.id+'">#'+esc(ocode(x))+'</button>').join("")+'</div>':'')+
- '<div class="ord"><div class="oh"><b>#'+esc(ocode(o))+'</b><span class="st s-'+esc(s)+'">'+esc(s)+'</span></div><div class="mut">Placed on '+when(o.createdAt)+'</div>'+items(o)+'<div class="of"><b>'+rs(o.total)+'</b></div><p class="mut" style="margin:10px 0 0">Delivering to: '+esc(o.address)+'</p></div>'+
- (s==="Cancelled"?'<div class="cx">This order was cancelled.</div>':'<ol class="tl">'+STEPS.map((x,i)=>'<li class="'+(i<=ix?'d':'')+'"><i></i><b>'+x[1]+'</b><span>'+x[2]+'</span></li>').join("")+'</ol>')+
+ const o=L.find(x=>x.id===trk)||L[0],s=stOf(o),ix=STEPS.findIndex(x=>x[0]===s),h=HERO[s]||HERO.New,live=ACTIVE.includes(s),cx=s==="Cancelled";
+ const eta=live&&o.createdAt?'<div class="eta"><span>Estimated delivery</span><b>'+dshort(o.createdAt+ETA[0]*DAY)+' – '+dshort(o.createdAt+ETA[1]*DAY)+'</b></div>':(s==="Delivered"&&atOf(o,"Delivered")?'<div class="eta"><span>Delivered on</span><b>'+whenT(atOf(o,"Delivered"))+'</b></div>':'');
+ return sec("Order Tracking")+
+ (L.length>1?'<div class="osel">'+L.map(x=>'<button data-trk="'+x.id+'" class="'+(x.id===o.id?'on':'')+'"><b>#'+esc(ocode(x))+'</b><span>'+when(x.createdAt)+' · '+esc(stL(stOf(x)))+'</span></button>').join("")+'</div>':'')+
+ '<div class="thero"><small>Order #'+esc(ocode(o))+' · '+when(o.createdAt)+'</small><h3>'+h[0]+'</h3><p>'+esc(h[1].replace("{p}",o.phone||"your number"))+'</p>'+
+ (cx?'':'<div class="pbar">'+STEPS.map((x,i)=>'<i class="'+(i<=ix?'d':'')+'"></i>').join("")+'</div><div class="plb">'+STEPS.map(x=>'<span>'+x[1].replace("Order placed","Placed")+'</span>').join("")+'</div>')+eta+'</div>'+
+ (cx?'':'<section class="acard sm"><h3>Order updates</h3><ol class="tl">'+STEPS.map((x,i)=>{const t=atOf(o,x[0]);return '<li class="'+(i<=ix?'d':'')+(i===ix?' c':'')+'"><i></i><b>'+x[1]+'</b><span>'+x[2]+'</span>'+(i<=ix&&t?'<small>'+whenT(t)+'</small>':'')+'</li>'}).join("")+'</ol></section>')+
+ '<section class="acard sm"><h3>Items in this order</h3>'+lines(o)+sumRows(o)+'<div style="height:10px"></div></section>'+
+ '<section class="acard sm"><h3>Delivery details</h3>'+ship(o).replace('<div class="dl3">','<div class="dl3" style="padding-top:0">')+'<div style="height:10px"></div></section>'+
  '<button class="pill ghost" data-help="'+esc(ocode(o))+'">Need help? Chat on WhatsApp</button>'};
 const pDetails=()=>sec("Account Details")+'<form id="df" novalidate>'+fld("dfn","First Name","text","given-name",0,fname())+fld("dln","Last Name","text","family-name",0,lname())+'<div class="fld ro"><input type="email" value="'+esc(user.email||"")+'" disabled placeholder=" "><label>Email Address</label></div><label class="ck"><input type="checkbox" id="dnl"'+(uprof.newsletter?' checked':'')+'> Subscribed to newsletter</label><p class="msg" id="pm"></p><button class="pill" type="submit">Save Changes</button></form>';
 const pWish=()=>{const L=P.filter(x=>wish[x.id]);return sec("Wishlist")+(L.length?'<div class="grid">'+L.map(card).join("")+'</div>':empty("Your wishlist is empty. Tap the heart on any outfit to save it here."))};
@@ -565,7 +681,10 @@ function subUser(u){
    wish=Object.assign({},r,add)}
   else wish=Object.assign({},r);
   draw();fillDefaults();renderAcct();if(pgv==="search"&&$("qs"))fillSearch()},()=>{}));
- unsubs.push(onValue(ref(db,"userOrders/"+u.uid),s=>{myOrders=s.val()||{};renderAcct()},()=>{}))}
+ let oA={},oB={},eA=false,eB=false;
+ const mix=()=>{myOrders=Object.assign({},oA,oB);ordErr=eA&&eB;renderAcct()};
+ unsubs.push(onValue(ref(db,"userOrders/"+u.uid),s=>{oA=s.val()||{};eA=false;mix()},e=>{console.warn("userOrders:",e&&e.message);eA=true;mix()}));
+ unsubs.push(onValue(query(ref(db,"orders"),orderByChild("uid"),equalTo(u.uid)),s=>{oB=s.val()||{};eB=false;mix()},e=>{console.warn("orders:",e&&e.message);eB=true;mix()}))}
 
 async function doDetails(){
  const fn=$("dfn").value.trim(),ln=$("dln").value.trim();
@@ -608,6 +727,8 @@ $("pg").addEventListener("click",e=>{
  if(t.closest("[data-wa]"))return window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hello SAL, I need help."),"_blank");
  if(t.closest("[data-out]"))return signOut(auth);
  if(b=t.closest("[data-at]"))return goTab(b.dataset.at);
+ if(b=t.closest("[data-odet]")){openO[b.dataset.odet]=!openO[b.dataset.odet];return renderAcct()}
+ if(b=t.closest("[data-ofil]")){ofil=b.dataset.ofil;return renderAcct()}
  if(b=t.closest("[data-trk]")){trk=b.dataset.trk;return goTab("track")}
  if(t.closest("[data-shop]")){closePg();return document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
  if(b=t.closest("[data-help]"))return window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hello SAL, I need help with order #"+b.dataset.help+"."),"_blank");
@@ -659,7 +780,7 @@ $("send").onclick=async()=>{
  const items=cart.map(l=>{t+=l.q*l.p;return{id:l.id,name:l.n,size:l.s,qty:l.q,price:l.p}});
  if(!pend)pend=push(ref(db,"orders")); // same key on retry, so a retry can never create a duplicate order
  const r=pend,code=r.key.slice(-5).toUpperCase();
- const od={name:nm,phone:ph,city:ct,address:ad,note:nt,items,total:t,payment:"Cash on Delivery",status:"New",code,createdAt:Date.now(),source:"website"};
+ const od={name:nm,phone:ph,city:ct,address:ad,note:nt,items,subtotal:t,codFee:COD,total:t+COD,payment:"Cash on Delivery",status:"New",code,createdAt:Date.now(),source:"website"};
  if(user)od.uid=user.uid;
  const wr=o=>Promise.race([set(r,o),new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),12000))]);
  let saved=od;
@@ -667,7 +788,7 @@ $("send").onclick=async()=>{
   try{await wr(od)}
   catch(e){
    if(e&&/permission/i.test(String(e.code)+String(e.message))){ // database rules that only know the basic fields
-    saved={name:nm,phone:ph,address:ad+", "+ct+(nt?" | Note: "+nt:""),items,total:t,status:"New",createdAt:od.createdAt};
+    saved={name:nm,phone:ph,address:ad+", "+ct+(nt?" | Note: "+nt:"")+(COD?" | Includes COD charges PKR "+COD:""),items,total:t+COD,status:"New",createdAt:od.createdAt};
     if(user)saved.uid=user.uid;await wr(saved)}
    else throw e}
   if(user){set(ref(db,"userOrders/"+user.uid+"/"+r.key),saved).catch(()=>{});
@@ -682,8 +803,8 @@ function showDone(o,id){
  '<h2>Thank you, '+first+'!</h2><p>Your order has been placed successfully.</p>'+
  '<div class="ono"><span>ORDER NUMBER</span><b>#'+esc(o.code)+'</b></div>'+
  '<div class="dc"><h4>What happens next</h4><ol class="nx"><li><i>1</i><span>Our team will call you on <b>'+esc(o.phone)+'</b> to confirm your order.</span></li><li><i>2</i><span>We dispatch your parcel to your address.</span></li><li><i>3</i><span>Pay in cash when it is delivered.</span></li></ol></div>'+
- '<div class="dc"><h4>Order summary</h4>'+o.items.map(i=>'<div class="dl2"><span>'+i.qty+' × '+esc(i.name)+' <em style="color:var(--grey);font-style:normal">(Size '+esc(i.size)+')</em></span><span>'+rs(i.qty*i.price)+'</span></div>').join("")+
- '<div class="dl2 t"><span>Total (Cash on Delivery)</span><span>'+rs(o.total)+'</span></div></div>'+
+ '<div class="dc"><h4>Order summary</h4>'+o.items.map(i=>'<div class="dl2"><span>'+i.qty+' × '+esc(i.name)+' <em style="color:var(--grey);font-style:normal">('+esc(szt(i.size))+')</em></span><span>'+rs(i.qty*i.price)+'</span></div>').join("")+
+ (o.codFee?'<div class="dl2"><span>Subtotal</span><span>'+rs(o.subtotal)+'</span></div><div class="dl2"><span>Cash on delivery charges</span><span>'+rs(o.codFee)+'</span></div>':'')+'<div class="dl2 t"><span>Total (Cash on Delivery)</span><span>'+rs(o.total)+'</span></div></div>'+
  '<div class="dc"><h4>Delivering to</h4><div style="font-size:14px">'+esc(o.name)+'<br>'+esc(o.phone)+'<br>'+esc(o.address)+', '+esc(o.city)+'</div></div>'+
  (user?'<button class="pill" data-dtrack="'+esc(id)+'">Track my order</button>':'<p style="margin:0 0 14px;font-size:13px">Please keep your order number <b>#'+esc(o.code)+'</b> for any query.</p>')+
  '<button class="pill ghost" data-dshop>Continue shopping</button>'+
@@ -696,25 +817,33 @@ $("done").addEventListener("click",e=>{
  if(b=t.closest("[data-dtrack]")){trk=b.dataset.dtrack;closeDone();showPg("acct");return goTab("track")}
  if(b=t.closest("[data-dhelp]"))return waHelp("Hello SAL, I need help with order #"+b.dataset.dhelp+".")});
 /* ---------- Product detail page ---------- */
-let pdId=null,pdSize="",lbI=0;
-const szOf=x=>x.sz?String(x.sz).split(",").map(s=>s.trim()).filter(Boolean):Z;
+let pdId=null,pdSize="",lbI=0,pdAdd={},pdAs={};
+const szOf=x=>x.sz?String(x.sz).split(",").map(s=>s.trim()).filter(Boolean):(x.acc?["One size"]:Z);
+function addonsOf(x){return (x.ad||[]).map(id=>ALL.find(y=>y.id===id)).filter(y=>y&&y.id!==x.id)}
+function addHtml(x){
+ const L=addonsOf(x);if(!L.length)return "";
+ return '<div class="lab"><span>Shop the look</span><em style="color:var(--grey)">Optional</em></div><p class="codn" style="margin:-6px 0 12px">Items worn in the photos. Buy the outfit alone, or add any of these to the same order.</p>'+L.map(y=>{
+  const s=szOf(y),one=s.length===1;
+  return '<div class="ao" data-ao="'+y.id+'"><div class="aoi" style="background-color:'+esc(y.col)+'">'+(y.img?'<img src="'+esc(y.img)+'" alt="" loading="lazy">':'')+'</div><div class="aot"><b>'+esc(y.n)+'</b><span>'+rs(y.p)+'</span>'+
+  (one?'':'<div class="aos">'+s.map(z=>'<button type="button" data-asz="'+esc(z)+'" data-aid="'+y.id+'">'+esc(z)+'</button>').join("")+'</div>')+
+  '<div class="aom"></div></div><button type="button" class="aob" data-aadd="'+y.id+'" aria-pressed="false">Add</button></div>'}).join("")}
 function pdHtml(x){
- const im=x.imgs,sz=szOf(x),n=im.length;
+ const im=x.imgs,sz=szOf(x),n=im.length,one=sz.length===1&&sz[0]==="One size";
  const slides=n?im.map((u,i)=>'<div class="sl" data-z="'+i+'"><img src="'+esc(u)+'" alt="'+esc(x.n)+' photo '+(i+1)+'"'+(i?' loading="lazy"':'')+'></div>').join(""):'<div class="sl ph0" style="background:'+esc(x.col)+'"><svg viewBox="0 0 64 64"><use href="#shirt"/></svg></div>';
  const thumbs=n>1?'<div class="tns">'+im.map((u,i)=>'<button class="tn'+(i?'':' on')+'" data-t="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>').join("")+'</div>':'';
  const feats=x.dt?x.dt.split(/\n+/).map(s=>s.trim()).filter(Boolean):[];
- const rel=P.filter(y=>y.id!==x.id).sort((a,b)=>(b.c===x.c)-(a.c===x.c)||b.t-a.t).slice(0,4);
+ const rel=P.filter(y=>y.id!==x.id&&!!y.acc===!!x.acc).sort((a,b)=>(b.c===x.c)-(a.c===x.c)||b.t-a.t).slice(0,4);
  return '<header class="pdh"><button class="pdb" data-pdclose aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>'+esc(x.c)+'</span><div class="r"><button class="pdb" data-pdshare aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button><button class="heart" data-h="'+x.id+'" aria-label="Wishlist" aria-pressed="'+!!wish[x.id]+'"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg></button><button class="pdb" data-pdbag aria-label="Open bag"><svg viewBox="0 0 24 24"><use href="#bag"/></svg></button></div></header>'+
  '<div class="pdw"><div class="gal"><div class="gmw"><div class="gm" id="gm">'+slides+'</div>'+(n>1?'<span class="gct" id="gct">1 / '+n+'</span><button class="ga l" data-ga="-1" aria-label="Previous photo">‹</button><button class="ga r" data-ga="1" aria-label="Next photo">›</button>':'')+'</div>'+thumbs+'</div>'+
  '<div class="pdi"><div class="sb">'+esc(x.c)+(x.f?' | '+esc(x.f):'')+'</div><h1>'+esc(x.n)+'</h1><div class="pdp">'+rs(x.p)+(x.nw?'<span class="new">New</span>':'')+'</div>'+
- '<div id="szg"><div class="lab"><span>Select size</span><em id="szm"></em></div><div class="sz">'+sz.map(s=>'<button data-ps="'+esc(s)+'"'+(s===pdSize?' class="on"':'')+'>'+esc(s)+'</button>').join("")+'</div></div>'+
+ (one?'<div id="szg"></div>':'<div id="szg"><div class="lab"><span>Select size</span><em id="szm"></em></div><div class="sz">'+sz.map(s=>'<button data-ps="'+esc(s)+'"'+(s===pdSize?' class="on"':'')+'>'+esc(s)+'</button>').join("")+'</div></div>')+'<div class="cl" id="cl">'+addHtml(x)+'</div><p class="codn" id="codn">'+codTxt()+'</p>'+
  '<details class="acc" open><summary>Product details</summary><div class="bd2">'+(x.d?'<p style="margin:0 0 12px">'+esc(x.d).replace(/\n/g,"<br>")+'</p>':'')+(feats.length?'<ul class="ft">'+feats.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul>':'')+'<dl class="dl"><dt>Category</dt><dd>'+esc(x.c)+'</dd>'+(x.f?'<dt>Fabric</dt><dd>'+esc(x.f)+'</dd>':'')+'<dt>Sizes</dt><dd>'+esc(sz.join(", "))+'</dd></dl></div></details>'+
  '<details class="acc"><summary>How to order</summary><div class="bd2">Add your outfit to the bag, enter your delivery details and place your order right here on the website. You pay cash on delivery, and our team will call you to confirm the order. WhatsApp is there for support whenever you need help.</div></details></div>'+
  (rel.length?'<section class="rel"><h3 class="big2">You may also like</h3><div class="grid">'+rel.map(card).join("")+'</div></section>':'')+'</div>'+
- '<div class="pdbar"><div class="pdbi"><div class="tp"><span>Price</span><b>'+rs(x.p)+'</b></div><button class="pill" id="pdadd">Add to bag</button></div></div>'}
+ '<div class="pdbar"><div class="pdbi"><div class="tp"><span id="pdtl">Price</span><b id="pdtot">'+rs(x.p)+'</b></div><button class="pill" id="pdadd">Add to bag</button></div></div>'}
 function openPd(id,push=true){
  const x=P.find(y=>y.id===id);if(!x)return;
- const sz=szOf(x);pdId=id;pdSize=sz.length===1?sz[0]:"";
+ const sz=szOf(x);pdId=id;pdSize=sz.length===1?sz[0]:"";pdAdd={};pdAs={};
  $("pd").innerHTML=pdHtml(x);$("pd").classList.add("on");document.body.classList.add("pdo");$("pd").scrollTop=0;
  if(push&&location.hash!=="#p-"+id)history.pushState({pd:1},"","#p-"+id);
  const m=$("gm");if(m)m.addEventListener("scroll",()=>setGal(Math.round(m.scrollLeft/m.clientWidth)),{passive:true})}
@@ -733,10 +862,52 @@ function closePd(fromPop){
   if(history.state&&history.state.pd)history.back();
   else history.replaceState(null,"",location.pathname+location.search)}
  draw()}
-function addCart(x,s){
+function drawShelf(){
+ const A=P.filter(x=>x.acc).sort((a,b)=>b.t-a.t),sh=$("shelf");
+ const show=A.length&&$("fl").value==="all"&&!q;
+ sh.hidden=!show;if(show)$("rail").innerHTML=A.map(card).join("")}
+// items from the same look, shown in the bag so they land in the same order
+function renderUp(){
+ const box=$("cu");if(!box)return;
+ const inCart=new Set(cart.map(l=>l.id)),seen=new Set(),L=[];
+ cart.forEach(l=>{const x=ALL.find(z=>z.id===l.id);if(x)addonsOf(x).forEach(y=>{if(!inCart.has(y.id)&&!seen.has(y.id)){seen.add(y.id);L.push(y)}})});
+ box.hidden=!L.length;
+ if(L.length)box.innerHTML='<h4>From the same look</h4><div class="curail">'+L.map(y=>'<div class="cui"><div class="im"'+(y.img?'':' style="background-color:'+esc(y.col)+'"')+'>'+(y.img?'<img src="'+esc(y.img)+'" alt="" loading="lazy">':'')+'</div><b>'+esc(y.n)+'</b><span>'+rs(y.p)+'</span><button type="button" data-up="'+y.id+'">+ Add</button></div>').join("")+'</div>'}
+$("cu").addEventListener("click",e=>{
+ const b=e.target.closest("[data-up]");if(!b)return;
+ const y=ALL.find(z=>z.id===b.dataset.up);if(!y)return;
+ const s=szOf(y);
+ if(s.length===1){addCart(y,s[0],true);render();return}
+ sheet('<h3>Select size · '+esc(y.n)+'</h3><div class="sz">'+s.map(z=>'<button data-s="'+esc(z)+'" data-id="'+y.id+'">'+esc(z)+'</button>').join("")+'</div>')});
+function codNote(){const e=$("codn");if(e)e.textContent=codTxt()}
+function addCart(x,s,quiet){
  const h=cart.find(l=>l.id===x.id&&l.s===s);
  if(h)h.q++;else cart.push({id:x.id,n:x.n,p:x.p,s,q:1});
+ if(quiet)return;
  render();openC(true)}
+// accessories picked on the product page ("Complete the look")
+function aoToggle(id){
+ const y=ALL.find(z=>z.id===id);if(!y)return;
+ if(pdAdd[id]!==undefined){delete pdAdd[id];return aoSync()}
+ const s=szOf(y);
+ if(s.length===1)pdAdd[id]=s[0];
+ else if(pdAs[id])pdAdd[id]=pdAs[id];
+ else{const m=document.querySelector('#pd .ao[data-ao="'+id+'"] .aom');if(m)m.textContent="Please select a size first";return}
+ aoSync()}
+function aoSize(id,s){pdAs[id]=s;pdAdd[id]=s;aoSync()}
+function aoSync(){
+ const x=P.find(y=>y.id===pdId);if(!x||!$("pdtot"))return;
+ let t=x.p,n=0;
+ document.querySelectorAll("#pd .ao").forEach(r=>{
+  const id=r.dataset.ao,on=pdAdd[id]!==undefined,y=ALL.find(z=>z.id===id);
+  r.classList.toggle("on",on);
+  const b=r.querySelector(".aob");b.setAttribute("aria-pressed",on);b.textContent=on?"Added ✓":"Add";
+  r.querySelectorAll("[data-asz]").forEach(c=>c.classList.toggle("on",on&&pdAs[id]===c.dataset.asz));
+  const m=r.querySelector(".aom");if(m)m.textContent="";
+  if(on&&y){t+=y.p;n++}});
+ $("pdtot").textContent=rs(t);
+ $("pdtl").textContent=n?"Total with "+n+" extra"+(n>1?"s":""):"Price";
+ $("pdadd").textContent=n?"Add "+(n+1)+" items to bag":"Add to bag"}
 
 /* ---------- Share product ---------- */
 // true  = shared links open /share/<id> (server page with image preview, see functions/share/[id].js or api/share.js)
@@ -819,10 +990,14 @@ $("pd").addEventListener("click",e=>{
  if(b=t.closest("[data-ga]"))return galGo(curGal()+ +b.dataset.ga);
  if(b=t.closest("[data-ps]")){pdSize=b.dataset.ps;document.querySelectorAll("#pd [data-ps]").forEach(k=>k.classList.toggle("on",k===b));$("szm").textContent="";return}
  if(b=t.closest(".sl[data-z]"))return lbShow(+b.dataset.z);
+ if(b=t.closest("[data-aadd]"))return aoToggle(b.dataset.aadd);
+ if(b=t.closest("[data-asz]"))return aoSize(b.dataset.aid,b.dataset.asz);
  if(t.closest("#pdadd")){
   const x=P.find(y=>y.id===pdId);if(!x)return;
   if(!pdSize){$("szm").textContent="Please select a size";$("szg").scrollIntoView({block:"center",behavior:"smooth"});return}
-  return addCart(x,pdSize)}
+  addCart(x,pdSize,true);
+  Object.keys(pdAdd).forEach(id=>{const y=ALL.find(z=>z.id===id);if(y)addCart(y,pdAdd[id],true)});
+  render();openC(true);return}
  gridClick(e)});
 addEventListener("popstate",()=>{
  const m=location.hash.match(/^#p-(.+)$/);

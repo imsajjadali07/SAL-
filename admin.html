@@ -49,6 +49,11 @@ label{display:block;font-size:12px;color:var(--grey);margin:0 0 4px}
 .order:last-child{border:0}
 .order ul{margin:6px 0;padding-left:18px}
 .order select{width:auto;padding:6px 10px}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:13px}.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.prev{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.prev img{width:64px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.pick{display:grid;gap:8px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.pick label{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:#1c2a22}
+.pick input{width:auto;flex:none}
 .hide{display:none!important}
 @media(max-width:620px){.grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.acts{width:100%;justify-content:flex-start}}
 </style>
@@ -77,25 +82,28 @@ label{display:block;font-size:12px;color:var(--grey);margin:0 0 4px}
 <div class="grid2">
 <div><label>Name</label><input id="f-name" placeholder="Kurta Pajama Set"></div>
 <div><label>Price (PKR)</label><input id="f-price" type="number" min="0" inputmode="numeric"></div>
-<div><label>Category</label><input id="f-cat" list="cats" placeholder="Festive / Everyday"><datalist id="cats"><option>Festive</option><option>Everyday</option></datalist></div>
+<div><label>Category</label><input id="f-cat" list="cats" placeholder="Festive / Everyday"><datalist id="cats"><option>Festive</option><option>Everyday</option><option>Accessories</option><option>Watch</option><option>Perfume</option><option>Waistcoat</option><option>Glasses</option><option>Shoes</option></datalist></div>
 <div><label>Fabric</label><input id="f-fab" placeholder="Cotton"></div>
-<div><label>Sizes (comma separated, blank = default)</label><input id="f-sz" placeholder="2-3Y, 4-5Y, 6-7Y"></div>
+<div><label>Sizes (comma separated). Blank = kids sizes for clothes, "One size" for accessories</label><input id="f-sz" placeholder="2-3Y, 4-5Y, 6-7Y"></div>
 <div><label>Placeholder color (if no photo)</label><input id="f-col" type="color" value="#0b3a19" style="padding:3px;height:40px"></div>
 <div class="full"><label>Photos (up to 4, the first is the main photo shown in the shop. Upload to Cloudinary or paste a URL)</label>
 <div class="prow"><span class="pn">1</span><input id="f-img1" placeholder="Main photo (https://…)"><button class="btn alt sm" type="button" data-up="1">Upload</button></div>
 <div class="prow"><span class="pn">2</span><input id="f-img2" placeholder="Extra photo 2 (https://…)"><button class="btn alt sm" type="button" data-up="2">Upload</button></div>
 <div class="prow"><span class="pn">3</span><input id="f-img3" placeholder="Extra photo 3 (https://…)"><button class="btn alt sm" type="button" data-up="3">Upload</button></div>
 <div class="prow"><span class="pn">4</span><input id="f-img4" placeholder="Extra photo 4 (https://…)"><button class="btn alt sm" type="button" data-up="4">Upload</button></div>
-<input id="file" type="file" accept="image/*" class="hide"><div class="meta" id="upmsg"></div></div>
+<input id="file" type="file" accept="image/*" class="hide"><div class="meta" id="upmsg"></div><div class="prev" id="f-prev"></div></div>
 <div class="full"><label>Description</label><textarea id="f-desc" rows="3" placeholder="A short description of the outfit"></textarea></div>
 <div class="full"><label>Product details (one point per line)</label><textarea id="f-det" rows="4" placeholder="Soft breathable fabric&#10;Elastic waist trouser&#10;Machine washable"></textarea></div>
+<div class="full"><label><input id="f-acc" type="checkbox" style="width:auto;margin-right:6px">This is an add-on item (watch, glasses, shoes, perfume, waistcoat…)</label><div class="meta hide" id="f-hint" style="margin-top:6px">Add this item's own clear photo, name and price. Watch, perfume, glasses: leave Sizes blank (sold as One size). Shoes: write sizes like 24, 25, 26. It appears under the outfits where you tick it below, and, if the box below is ticked, it is also sold on its own in the shop under Accessories.</div></div>
+<div class="full hide" id="f-solow"><label><input id="f-solo" type="checkbox" style="width:auto;margin-right:6px" checked>Also sell this item on its own in the shop (Accessories section)</label></div>
+<div class="full"><label>Items in this outfit's photos (watch, glasses, shoes…): tick what the child is wearing. These show under this outfit as &quot;Shop the look&quot;. The customer can buy the outfit alone, or add them to the same order.</label><div class="pick" id="f-add"></div></div>
 <div><label><input id="f-new" type="checkbox" style="width:auto;margin-right:6px">Show "New" badge</label></div>
 <div><label><input id="f-on" type="checkbox" style="width:auto;margin-right:6px" checked>Visible on website</label></div>
 </div>
 <p class="err" id="ferr"></p>
 <div style="display:flex;gap:8px"><button class="btn" id="save">Save product</button><button class="btn alt hide" id="cancel">Cancel edit</button></div>
 </div>
-<div class="card"><div id="plist"></div></div>
+<div class="card"><div class="seg" id="pf"><button class="on" data-pf="all">All</button><button data-pf="cl">Clothes</button><button data-pf="ac">Accessories</button></div><div id="plist"></div></div>
 </section>
 
 <section id="t-o" class="hide"><div class="card"><div id="olist"></div></div></section>
@@ -103,6 +111,8 @@ label{display:block;font-size:12px;color:var(--grey);margin:0 0 4px}
 <section id="t-s" class="hide"><div class="card" style="max-width:420px">
 <label>WhatsApp support number (customers use it for help, orders are placed on the website). Country code first, no + or spaces</label>
 <input id="wa" inputmode="numeric" placeholder="923001234567" style="margin-bottom:12px">
+<label>Cash on delivery charges (PKR), added to every order. Enter 0 for no charges</label>
+<input id="codfee" type="number" min="0" inputmode="numeric" placeholder="250" style="margin-bottom:12px">
 <button class="btn" id="wsave">Save</button> <span class="meta" id="wmsg"></span></div></section>
 </div>
 
@@ -138,7 +148,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"PKR "+Number(n||0).toLocaleString("en-PK");
 const DEMO=[["Kurta Pajama Set","Festive","Cotton",3490,"#0b3a19",1],["Waistcoat Set","Festive","Cotton Blend",4990,"#2f5d3e",1],["Eid Sherwani","Festive","Embroidered",6490,"#b48a45",1],["Wedding Prince Coat","Festive","Premium",7990,"#8c6b30",1],["Shalwar Kameez","Everyday","Cotton",2890,"#5f8a6a",0],["Cotton Kurta","Everyday","Cotton",1990,"#0b3a19",0],["Polo and Trouser Set","Everyday","Cotton",2490,"#9cbfa6",0],["Winter Hoodie Set","Everyday","Fleece",3190,"#2f5d3e",0]];
-let PR={},OR={},edit=null,unsubs=[],up=false;
+let PR={},OR={},edit=null,pf="all",unsubs=[],up=false;
 onValue(ref(db,".info/connected"),s=>{up=!!s.val();if(up)$("conn").textContent=""});
 setTimeout(()=>{if(!up)$("conn").textContent="Database not connected. In Firebase console open Build > Realtime Database and press Create Database (Singapore is fine), then reload this page."},6000);
 
@@ -163,34 +173,47 @@ document.querySelector(".tabs").addEventListener("click",e=>{
 function start(){
  unsubs.push(onValue(ref(db,"products"),s=>{PR=s.val()||{};drawP()},err=>$("plist").innerHTML='<div class="meta">Cannot read products: '+esc(err.message)+'</div>'));
  unsubs.push(onValue(ref(db,"orders"),s=>{OR=s.val()||{};drawO()},err=>$("olist").innerHTML='<div class="meta">Cannot read orders: '+esc(err.message)+'. Check database rules and ADMIN_UID.</div>'));
- unsubs.push(onValue(ref(db,"settings/whatsapp"),s=>{$("wa").value=s.val()||""}))}
+ unsubs.push(onValue(ref(db,"settings/whatsapp"),s=>{$("wa").value=s.val()||""}));
+ unsubs.push(onValue(ref(db,"settings/codFee"),s=>{const v=s.val();$("codfee").value=(v==null||v==="")?250:v}))}
 
 // ---- products
 function drawP(){
- const ids=Object.keys(PR).sort((a,b)=>(PR[b].createdAt||0)-(PR[a].createdAt||0));
- $("s1").textContent=ids.length;
+ const all=Object.keys(PR).sort((a,b)=>(PR[b].createdAt||0)-(PR[a].createdAt||0)),ids=all.filter(id=>pf==="all"||(pf==="ac")===!!PR[id].isAcc);
+ $("s1").textContent=all.length;drawAddPick();
  $("plist").innerHTML=ids.length?ids.map(id=>{const x=PR[id];
   return '<div class="row"><div class="th" style="background-color:'+esc(x.color||"#0b3a19")+(x.img?';background-image:url(\''+esc(x.img)+'\')':'')+'"></div>'+
   '<div class="grow"><b>'+esc(x.name)+'</b><div class="meta">'+esc(x.category)+(x.fabric?' | '+esc(x.fabric):'')+' · '+rs(x.price)+'</div>'+
-  '<span class="pill'+(x.active===false?' off':'')+'">'+(x.active===false?'Hidden':'Visible')+'</span> '+(x.isNew?'<span class="pill">New</span>':'')+'</div>'+
+  '<span class="pill'+(x.active===false?' off':'')+'">'+(x.active===false?'Hidden':'Visible')+'</span> '+(x.isNew?'<span class="pill">New</span>':'')+(x.isAcc?' <span class="pill">Accessory</span>':'')+(x.addons?' <span class="pill">+'+Object.keys(x.addons).length+' add-on'+(Object.keys(x.addons).length>1?'s':'')+'</span>':'')+'</div>'+
   '<div class="acts"><button class="btn alt sm" data-e="'+id+'">Edit</button><button class="btn alt sm" data-v="'+id+'">'+(x.active===false?'Show':'Hide')+'</button><button class="btn red sm" data-d="'+id+'">Delete</button></div></div>'}).join(""):
-  '<div class="meta" style="padding:10px 0">No products yet. Add one above, or <button class="btn alt sm" id="seed">add 8 sample products</button></div>'}
+  (all.length?'<div class="meta" style="padding:10px 0">Nothing here yet.</div>':'<div class="meta" style="padding:10px 0">No products yet. Add one above, or <button class="btn alt sm" id="seed">add 8 sample products</button></div>')}
 $("plist").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.id==="seed"){for(const d of DEMO){await set(push(ref(db,"products")),{name:d[0],category:d[1],fabric:d[2],price:d[3],color:d[4],isNew:!!d[5],active:true,img:"",createdAt:Date.now()})}return}
  if(b.dataset.e){const x=PR[b.dataset.e];edit=b.dataset.e;
   $("f-name").value=x.name||"";$("f-price").value=x.price||"";$("f-cat").value=x.category||"";$("f-fab").value=x.fabric||"";
-  $("f-sz").value=x.sizes||"";$("f-col").value=x.color||"#0b3a19";{const im=x.imgs?Object.values(x.imgs):(x.img?[x.img]:[]);[1,2,3,4].forEach(n=>$("f-img"+n).value=im[n-1]||"");$("f-desc").value=x.desc||"";$("f-det").value=x.details||""}$("f-new").checked=!!x.isNew;$("f-on").checked=x.active!==false;
+  $("f-sz").value=x.sizes||"";$("f-col").value=x.color||"#0b3a19";{const im=x.imgs?Object.values(x.imgs):(x.img?[x.img]:[]);[1,2,3,4].forEach(n=>$("f-img"+n).value=im[n-1]||"");$("f-desc").value=x.desc||"";$("f-det").value=x.details||""}$("f-new").checked=!!x.isNew;$("f-on").checked=x.active!==false;$("f-acc").checked=!!x.isAcc;drawAddPick(new Set(x.addons?Object.values(x.addons):[]));$("f-solo").checked=x.solo!==false;prevImgs();accHint();
   $("ftitle").textContent="Edit product";$("cancel").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
  if(b.dataset.v)update(ref(db,"products/"+b.dataset.v),{active:PR[b.dataset.v].active===false});
  if(b.dataset.d&&confirm("Delete this product?"))remove(ref(db,"products/"+b.dataset.d))});
-function reset(){edit=null;["f-name","f-price","f-cat","f-fab","f-sz","f-img1","f-img2","f-img3","f-img4","f-desc","f-det"].forEach(i=>$(i).value="");$("f-col").value="#0b3a19";$("f-new").checked=false;$("f-on").checked=true;$("ftitle").textContent="Add product";$("cancel").classList.add("hide");$("ferr").textContent=""}
+// accessories picker ("Complete the look")
+const addSel=()=>[...document.querySelectorAll("#f-add input:checked")].map(i=>i.value);
+function drawAddPick(sel){
+ const box=$("f-add");if(!box)return;
+ if(!sel)sel=new Set(addSel());
+ const L=Object.keys(PR).filter(id=>PR[id].isAcc&&id!==edit).sort((a,b)=>String(PR[a].name).localeCompare(String(PR[b].name)));
+ box.innerHTML=L.length?L.map(id=>'<label><input type="checkbox" value="'+id+'"'+(sel.has(id)?' checked':'')+'>'+esc(PR[id].name)+' · '+rs(PR[id].price)+'</label>').join(""):'<div class="meta">No add-on items yet. First add the watch, glasses etc. as products and tick "This is an add-on item"; they will show up here.</div>'}
+function prevImgs(){$("f-prev").innerHTML=[1,2,3,4].map(n=>$("f-img"+n).value.trim()).filter(Boolean).map(u=>'<img src="'+esc(u)+'" alt="" onerror="this.style.display=\'none\'">').join("")}
+const accHint=()=>{const on=$("f-acc").checked;$("f-hint").classList.toggle("hide",!on);$("f-solow").classList.toggle("hide",!on)};
+$("f-acc").addEventListener("change",()=>{accHint();if($("f-acc").checked&&!$("f-cat").value.trim())$("f-cat").value="Accessories"});
+document.addEventListener("input",e=>{if(/^f-img\d$/.test(e.target.id))prevImgs()});
+$("pf").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;pf=b.dataset.pf;document.querySelectorAll("#pf button").forEach(k=>k.classList.toggle("on",k===b));drawP()});
+function reset(){edit=null;["f-name","f-price","f-cat","f-fab","f-sz","f-img1","f-img2","f-img3","f-img4","f-desc","f-det"].forEach(i=>$(i).value="");$("f-col").value="#0b3a19";$("f-new").checked=false;$("f-on").checked=true;$("f-acc").checked=false;drawAddPick(new Set());$("f-solo").checked=true;prevImgs();accHint();$("ftitle").textContent="Add product";$("cancel").classList.add("hide");$("ferr").textContent=""}
 $("cancel").onclick=reset;
 $("save").onclick=async()=>{
- const name=$("f-name").value.trim(),price=+$("f-price").value,cat=$("f-cat").value.trim();
+ const name=$("f-name").value.trim(),price=+$("f-price").value,cat=$("f-cat").value.trim()||($("f-acc").checked?"Accessories":"");
  if(!name||!(price>0)||!cat){$("ferr").textContent="Name, category and a price above 0 are required.";return}
  const imgs=[1,2,3,4].map(n=>$("f-img"+n).value.trim()).filter(Boolean);
- const d={name,price,category:cat,fabric:$("f-fab").value.trim(),sizes:$("f-sz").value.trim(),color:$("f-col").value,img:imgs[0]||"",imgs,desc:$("f-desc").value.trim(),details:$("f-det").value.trim(),isNew:$("f-new").checked,active:$("f-on").checked};
+ const d={name,price,category:cat,fabric:$("f-fab").value.trim(),sizes:$("f-sz").value.trim(),color:$("f-col").value,img:imgs[0]||"",imgs,desc:$("f-desc").value.trim(),details:$("f-det").value.trim(),isNew:$("f-new").checked,active:$("f-on").checked,isAcc:$("f-acc").checked,solo:$("f-acc").checked?$("f-solo").checked:true,addons:addSel().length?addSel():null};
  $("save").disabled=true;
  try{
   const w=edit?update(ref(db,"products/"+edit),d):set(push(ref(db,"products")),{...d,createdAt:Date.now()});
@@ -205,7 +228,7 @@ $("file").onchange=async()=>{
  const fd=new FormData();fd.append("file",f);fd.append("upload_preset",UPLOAD_PRESET);
  try{const r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/image/upload",{method:"POST",body:fd});const j=await r.json();
   if(!j.secure_url)throw new Error(j.error&&j.error.message||"failed");
-  $("f-img"+upSlot).value=j.secure_url.replace("/upload/","/upload/f_auto,q_auto,w_900/");$("upmsg").textContent="Uploaded."}
+  $("f-img"+upSlot).value=j.secure_url.replace("/upload/","/upload/f_auto,q_auto,w_900/");$("upmsg").textContent="Uploaded.";prevImgs()}
  catch(e){$("upmsg").textContent="Upload failed: "+e.message}
  $("file").value=""};
 
@@ -219,17 +242,18 @@ function drawO(){
   const wa=ph?"https://wa.me/"+(ph.startsWith("0")?"92"+ph.slice(1):ph):"";
   return '<div class="order"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>#'+esc(id.slice(-5).toUpperCase())+' · '+esc(o.name)+'</b><span class="meta">'+(o.createdAt?new Date(o.createdAt).toLocaleString("en-PK"):"")+'</span></div>'+
   '<div class="meta">'+esc(o.phone)+' · '+esc(o.address)+(o.city?', '+esc(o.city):'')+'</div>'+(o.payment?'<div class="meta">Payment: '+esc(o.payment)+'</div>':'')+(o.note?'<div class="meta">Note: '+esc(o.note)+'</div>':'')+
-  '<ul>'+(o.items||[]).map(i=>'<li>'+esc(i.qty)+' x '+esc(i.name)+' (size '+esc(i.size)+') – '+rs(i.qty*i.price)+'</li>').join("")+'</ul>'+
+  '<ul>'+(o.items||[]).map(i=>'<li>'+esc(i.qty)+' x '+esc(i.name)+' ('+(i.size==="One size"?"One size":"size "+esc(i.size))+') – '+rs(i.qty*i.price)+'</li>').join("")+'</ul>'+(o.codFee?'<div class="meta">Subtotal '+rs(o.subtotal)+' + COD charges '+rs(o.codFee)+'</div>':'')+
   '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>'+rs(o.total)+'</b><select data-s="'+id+'">'+ST.map(s=>'<option'+(s===o.status?' selected':'')+'>'+s+'</option>').join("")+'</select>'+
   (wa?'<a class="btn alt sm" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(wa)+'">WhatsApp customer</a>':'')+
   '<button class="btn red sm" data-x="'+id+'">Delete</button></div></div>'}).join(""):'<div class="meta">No orders yet.</div>'}
-$("olist").addEventListener("change",e=>{const id=e.target.dataset.s;if(!id)return;const v=e.target.value;update(ref(db,"orders/"+id),{status:v});const o=OR[id];if(o&&o.uid)update(ref(db,"userOrders/"+o.uid+"/"+id),{status:v}).catch(()=>{})});
+$("olist").addEventListener("change",e=>{const id=e.target.dataset.s;if(!id)return;const v=e.target.value;const at=Date.now();update(ref(db,"orders/"+id),{status:v}).then(()=>update(ref(db,"orders/"+id+"/statusAt"),{[v]:at})).catch(()=>{});const o=OR[id];if(o&&o.uid)update(ref(db,"userOrders/"+o.uid+"/"+id),{status:v}).then(()=>update(ref(db,"userOrders/"+o.uid+"/"+id+"/statusAt"),{[v]:at})).catch(()=>{})});
 $("olist").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b&&confirm("Delete this order?")){const o=OR[b.dataset.x];remove(ref(db,"orders/"+b.dataset.x));if(o&&o.uid)remove(ref(db,"userOrders/"+o.uid+"/"+b.dataset.x)).catch(()=>{})}});
 
 // ---- settings
 $("wsave").onclick=async()=>{
  const v=$("wa").value.replace(/\D/g,"");
- try{await set(ref(db,"settings/whatsapp"),v);$("wmsg").textContent="Saved."}catch(e){$("wmsg").textContent="Failed: "+e.message}};
+ const fee=Math.max(0,Math.round(+$("codfee").value||0));
+ try{await set(ref(db,"settings/whatsapp"),v);await set(ref(db,"settings/codFee"),fee);$("wmsg").textContent="Saved."}catch(e){$("wmsg").textContent="Failed: "+e.message}};
 </script>
 </body>
 </html>
